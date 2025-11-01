@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperatura</title>
+    <style>
+        body{
+            max-width: 700px;
+            min-width: 700px;
+            margin: 0 auto;
+            background: #833AB4;
+            background: linear-gradient(90deg, rgba(131, 58, 180, 1) 0%, rgba(253, 29, 29, 1) 50%, rgba(252, 176, 69, 1) 100%);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        h1{
+         text-align: center;
+         font-family: Verdana, Geneva, Tahoma, sans-serif;
+         font-size: 3rem;
+        }
+        div{
+            width: 50%;
+            margin: 0 auto;
+            text-align: center;
+        }
+        p{
+            text-align: center;
+        }
+        div > div {
+            width: 200%;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        img{
+            width: 100%;
+            border-radius: 10px;
+
+        }
+        section{
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 0.6rem;
+        }
+        p{
+            display: inline-block;
+            margin: 0.5rem auto;
+            width: fit-content;
+            height: auto;
+            font-size: 2rem;
+            box-shadow: 0 0 25px black;
+            background-color: lab(53.23% 80.11 67.22 / 0.452);
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            padding: 0.8rem;
+            border-radius: 10px;
+        }
+        .notNumber{
+            width: 100%;
+            font-size: 2rem;
+            box-shadow: 0 0 25px black;
+            background-color: lab(53.23% 80.11 67.22 / 0.452);
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            padding: 0.8rem;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+<div>
+    <h1>TEMPERATURA</h1>
+    <div><img src="/images/thermometer.png"></div>
+    <section>
+        <p th:text="${temperatureC}" th:classappend="${valueNotNumber} ? 'notNumber' : ''">Valore non è un intero</p>
+        <p th:text="${temperatureF}" th:if="${!valueNotNumber}">Ho scritto la temperatura in gradi Fahrenheit</p>
+        <p th:text="${temperatureK}" th:if="${!valueNotNumber}">Ho scritto la temperatura in gradi Kelvin</p>
+    </section>
+</div>
+</body>
+</html>
